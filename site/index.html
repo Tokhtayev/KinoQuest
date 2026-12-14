@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mashhur kino va multfilmlarni kashf eting, tomosha qilish yo‘lini toping va kinoviktorina yarating.">
+  <meta name="theme-color" content="#101112">
+  <title>KinoQuest — Kino, multfilm va viktorinalar</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Katalogga o‘tish</a>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a href="#top" class="brand"><img src="./assets/logo.svg" alt="" width="34" height="34"> KinoQuest<span>.</span></a>
+      <nav aria-label="Asosiy menyu">
+        <a class="nav-current" href="#catalog">Premyeralar</a>
+        <a href="#studio">O‘yin studiyasi</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" id="search-shortcut" href="#film-search" aria-label="Film qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></a>
+        <button class="button button-small" type="button" data-studio><span aria-hidden="true">＋</span> O‘yin yaratish</button>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> DUNYO KINO OLAMI</p>
+        <h1 id="hero-title">Kino olamiga<br><em>xush kelibsiz.</em></h1>
+        <p class="hero-copy">Mashhur yangi kino va multfilmlarni kashf eting. Sevimli filmingizni tanlang va undan o‘yin yarating.</p>
+        <div class="hero-actions">
+          <a class="button" href="#catalog"><span class="play" aria-hidden="true"></span> Premyeralar</a>
+          <a class="button secondary" href="#studio">O‘yin studiyasi <span class="arrow arrow-up" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dash" aria-hidden="true"></span> KINO KATALOGI</p>
+          <h2 id="catalog-title">Mashhur premyeralar</h2>
+          <p class="muted" id="catalog-caption"></p>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="film-search" placeholder="Film qidirish..." aria-label="Film nomi bo‘yicha qidirish">
+        </label>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" aria-label="Tur bo‘yicha filtrlash">
+          <button type="button" data-filter="all" aria-pressed="true">Barchasi</button>
+          <button type="button" data-filter="film" aria-pressed="false">Kinolar</button>
+          <button type="button" data-filter="animation" aria-pressed="false">Multfilmlar</button>
+        </div>
+        <label class="sort"><span class="sr-only">Saralash</span><select id="sort"><option value="popular">Mashhurlik bo‘yicha</option><option value="latest">Eng yangilari</option><option value="title">Nomi bo‘yicha</option></select></label>
+      </div>
+      <p class="sr-only" id="results" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>Film topilmadi. Boshqa nom yozing yoki filtrni almashtiring.</p>
+      <button class="button secondary more" type="button" id="more" hidden>Yana ko‘rsatish <span class="arrow arrow-down" aria-hidden="true"></span></button>
+      <noscript>Katalog va viktorina uchun JavaScript’ni yoqing.</noscript>
+    </section>
+
+    <section class="shell studio" id="studio" aria-labelledby="studio-title">
+      <div class="studio-panel">
+        <div>
+          <p class="eyebrow"><span class="dash" aria-hidden="true"></span> O‘YIN STUDIYASI</p>
+          <h2 id="studio-title">Filmni o‘yinga aylantiring.</h2>
+          <p class="muted">Film tanlang, savollar yarating va viktorinani shu yerda o‘ynang.</p>
+          <button type="button" class="button" data-studio>Viktorina yaratish <span class="arrow arrow-up" aria-hidden="true"></span></button>
+        </div>
+        <div class="studio-art" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a href="#top" class="brand"><img src="./assets/logo.svg" alt="" width="30" height="30"> KinoQuest<span>.</span></a>
+      <p>Film ma’lumotlari <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> orqali. Tomosha katalogi <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a> orqali.</p>
+      <a class="back" href="#top">Yuqoriga <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+  <dialog id="game" aria-labelledby="game-title">
+    <div class="dialog-head">
+      <div><p class="eyebrow">O‘YIN STUDIYASI</p><h2 id="game-title">Viktorina</h2></div>
+      <form method="dialog"><button class="icon-button close" aria-label="Yopish">×</button></form>
+    </div>
+    <div id="game-content"></div>
+  </dialog>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="poster">
+        <img alt="" loading="lazy" width="500" height="750">
+        <span class="poster-fallback" aria-hidden="true">KQ.</span>
+        <span class="type"></span>
+      </div>
+      <div class="card-body">
+        <p class="meta"><time></time></p>
+        <h3></h3>
+        <p class="description"></p>
+        <div class="card-actions">
+          <a class="watch" target="_blank" rel="noopener">Qayerda ko‘rish <span class="arrow arrow-up" aria-hidden="true"></span></a>
+          <button class="icon-button quiz-button" type="button" title="Viktorina yaratish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a3 3 0 0 1 3 2.5l1 5a2.5 2.5 0 0 1-4.2 2.2L14.5 15h-5l-2.3 1.7A2.5 2.5 0 0 1 3 14.5l1-5A3 3 0 0 1 7 7Z"/><path d="M8 10v4m-2-2h4m6-1h.01m2 2h.01"/></svg></button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
