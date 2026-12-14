@@ -1,0 +1,52 @@
+name: KinoQuest Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "33 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kinoquest-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Yangilangan katalogni olish
+        id: refresh
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+        run: |
+          publish=true
+          if [ -n "$TMDB_READ_TOKEN" ]; then
+            node scripts/update-catalog.mjs
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "::notice::Katalogni avtomatik yangilash uchun TMDB_READ_TOKEN sirini sozlang."
+            publish=false
+          else
+            echo "::notice::TMDB_READ_TOKEN sozlanmagani uchun boshlang‘ich katalog ishlatiladi."
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.refresh.outputs.publish == 'true'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: steps.refresh.outputs.publish == 'true'
+        id: deployment
